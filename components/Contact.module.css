@@ -1,0 +1,77 @@
+.contact {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at bottom right, rgba(200, 164, 106, 0.07), transparent 50%),
+    var(--bg);
+}
+
+.subtitle {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.ctaWrap {
+  margin-top: 3rem;
+}
+
+.mailto {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition:
+    background-size 0.45s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.mailto:hover {
+  color: var(--accent);
+  background-size: 100% 2px;
+}
+
+.location {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+}
+
+.social:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}

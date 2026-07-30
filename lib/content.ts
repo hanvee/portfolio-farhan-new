@@ -1,0 +1,99 @@
+export const site = {
+  name: "Farhan Ramadhan",
+  shortName: "FR.",
+  role: "Software Developer",
+  location: "Jakarta, Indonesia",
+  title: "Farhan Ramadhan | Software Developer",
+  description:
+    "Portfolio of Farhan Ramadhan, an experienced Software Developer specializing in Web Development, Laravel, Vue.js, and Next.js.",
+  bio: "Crafting scalable web applications with seamless user experiences and reliable backend systems.",
+  about: [
+    "I am an experienced Software Developer with a robust focus on Web Development. I am proficient in engineering both scalable backend systems and intuitive, dynamic frontend interfaces.",
+    "My passion lies in solving complex problems through elegant code and delivering seamless user experiences from database to browser.",
+  ],
+  email: "farhan.ramadhan@example.com",
+  phone: "",
+  resumeUrl: "",
+  socials: [
+    { label: "GitHub", href: "#" },
+    { label: "LinkedIn", href: "#" },
+    { label: "X", href: "#" },
+  ],
+  nav: [
+    { label: "About", href: "#about" },
+    { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+  ],
+};
+
+export const skills = {
+  Languages: ["Python", "TypeScript", "PHP", "JavaScript", "Java", "Solidity"],
+  Frameworks: ["Laravel", "Vue.js", "Next.js", "Tailwind CSS", "Vite", "GSAP"],
+  "Databases & Tools": [
+    "MySQL",
+    "PostgreSQL",
+    "Redis",
+    "Git",
+    "Jira",
+    "SVN",
+  ],
+};
+
+export const experience = [
+  {
+    role: "Software Engineer",
+    company: "Kecerdasan Data Indonesia",
+    date: "August 2025 — Present",
+    description:
+      "Led the frontend development and architectural design of a scalable Vue.js 3–based internal Inventory system built from scratch, covering inventory, purchasing, billing, payments, and financial transactions.",
+  },
+  {
+    role: "Software Developer",
+    company: "Origin Wiracipta Lestari",
+    date: "August 2024 — July 2025",
+    description:
+      "Contributed to the development and enhancement of large-scale ERP systems used for operational and business process management.",
+  },
+  {
+    role: "Software Engineer Intern",
+    company: "Berani Digital ID",
+    date: "April 2024 — July 2024",
+    description:
+      "Assisted in developing and maintaining web application features using modern frontend technologies, while collaborating with senior developers to learn and apply best practices in software development and code structure.",
+  },
+];
+
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tech: string[];
+  url?: string;
+};
+
+export const projects: Project[] = [
+  {
+    title: "Nozora AI — Company Profile",
+    description:
+      "Company profile website for Nozora AI, an artificial intelligence company focused on helping organizations adopt, integrate, and scale AI through intelligent systems, automation, and custom solutions. Transforms ideas into intelligent experiences by combining strategy, engineering, creativity, and emerging technologies.",
+    image: "/assets/nozora.png",
+    tech: ["Laravel", "Tailwind CSS", "GSAP", "Vite"],
+    url: "https://nozora.ai/",
+  },
+  {
+    title: "Enterprise Inventory System",
+    description:
+      "A robust inventory management system designed for complex supply chain operations. It features comprehensive modules for stock management, purchasing, invoicing, and sales reporting, enabling real-time visibility and data-driven decision making.",
+    image: "/assets/chu-project.png",
+    tech: ["Vue.js", "Laravel", "MySQL"],
+  },
+  {
+    title: "Sharp Mapping Website",
+    description:
+      "A professional company profile website developed for a heavy equipment industry business. The platform showcases services, product offerings, and company expertise with a focus on clarity, performance, and strong brand presentation.",
+    image: "/assets/sharp-mapping.png",
+    tech: ["Laravel", "MySQL"],
+    url: "https://sharpmapping.com/",
+  },
+];
