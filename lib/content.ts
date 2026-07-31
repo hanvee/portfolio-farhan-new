@@ -11,13 +11,12 @@ export const site = {
     "I am an experienced Software Developer with a robust focus on Web Development. I am proficient in engineering both scalable backend systems and intuitive, dynamic frontend interfaces.",
     "My passion lies in solving complex problems through elegant code and delivering seamless user experiences from database to browser.",
   ],
-  email: "farhan.ramadhan@example.com",
-  phone: "",
-  resumeUrl: "",
+  email: "farhanram71@gmail.com",
+  phone: "+62 851-5693-0678",
+  resumeUrl: "https://drive.google.com/file/d/1gFN98YkiNDSTbzo6KRl4PkLdeDDyve_I/view?usp=sharing",
   socials: [
-    { label: "GitHub", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "X", href: "#" },
+    { label: "GitHub", href: "https://github.com/hanvee" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/farhanram/" },
   ],
   nav: [
     { label: "About", href: "#about" },
