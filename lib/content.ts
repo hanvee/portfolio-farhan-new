@@ -13,7 +13,7 @@ export const site = {
   ],
   email: "farhanram71@gmail.com",
   phone: "+62 851-5693-0678",
-  resumeUrl: "https://drive.google.com/file/d/1Cl19cCuPeY5xRoQCIKpRdnVhk1bqUco9/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1GOVfKH_EUYpd7P25bEbZvNH8niEZFhrg/view?usp=drive_link",
   socials: [
     { label: "GitHub", href: "https://github.com/hanvee" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/farhanram/" },
