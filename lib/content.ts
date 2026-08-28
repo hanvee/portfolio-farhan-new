@@ -13,7 +13,8 @@ export const site = {
   ],
   email: "farhanram71@gmail.com",
   phone: "+62 851-5693-0678",
-  resumeUrl: "https://drive.google.com/file/d/1GOVfKH_EUYpd7P25bEbZvNH8niEZFhrg/view?usp=drive_link",
+  resumeUrl:
+    "https://drive.google.com/file/d/1GOVfKH_EUYpd7P25bEbZvNH8niEZFhrg/view?usp=drive_link",
   socials: [
     { label: "GitHub", href: "https://github.com/hanvee" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/farhanram/" },
@@ -29,14 +30,7 @@ export const site = {
 export const skills = {
   Languages: ["Python", "TypeScript", "PHP", "JavaScript", "Java", "Solidity"],
   Frameworks: ["Laravel", "Vue.js", "Next.js", "Tailwind CSS", "Vite", "GSAP"],
-  "Databases & Tools": [
-    "MySQL",
-    "PostgreSQL",
-    "Redis",
-    "Git",
-    "Jira",
-    "SVN",
-  ],
+  "Databases & Tools": ["MySQL", "PostgreSQL", "Redis", "Git", "Jira", "SVN"],
 };
 
 export const experience = [
@@ -45,14 +39,14 @@ export const experience = [
     company: "Kecerdasan Data Indonesia",
     date: "August 2025 — Present",
     description:
-      "Led the frontend development and architectural design of a scalable Vue.js 3–based internal Inventory system built from scratch, covering inventory, purchasing, billing, payments, and financial transactions.",
+      "Built an ERP system for purchasing, billing, payments, and inventory across 30+ business entities using Vue.js 3, Laravel, and MySQL. Developed an integrated online sales system and delivered 20+ full-stack features across UI, APIs, transactions, and database design.",
   },
   {
     role: "Software Developer",
     company: "Origin Wiracipta Lestari",
     date: "August 2024 — July 2025",
     description:
-      "Contributed to the development and enhancement of large-scale ERP systems used for operational and business process management.",
+      "Developed features for a large-scale ERP system used by 1,000+ users, integrating warehouse operations with IoT devices and mobile applications. Improved data retrieval performance by ~30% through SQL optimization and transaction handling.",
   },
   {
     role: "Software Engineer Intern",
@@ -60,6 +54,13 @@ export const experience = [
     date: "April 2024 — July 2024",
     description:
       "Assisted in developing and maintaining web application features using modern frontend technologies, while collaborating with senior developers to learn and apply best practices in software development and code structure.",
+  },
+  {
+    role: "Full Stack Developer (Freelance)",
+    company: "Adici Jaya Bersama",
+    date: "September 2022 — August 2024",
+    description:
+      "Built and deployed an e-learning platform adopted by 10+ schools in Indonesia, featuring interactive learning modules and digital workflows. Developed a Computer Assisted Test (CAT) system with timed exams, automatic scoring, and real-time results.",
   },
 ];
 
