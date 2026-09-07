@@ -85,7 +85,7 @@ export const projects: Project[] = [
     title: "Enterprise Inventory System",
     description:
       "A robust inventory management system designed for complex supply chain operations. It features comprehensive modules for stock management, purchasing, invoicing, and sales reporting, enabling real-time visibility and data-driven decision making.",
-    image: "/assets/chu-project.png",
+    image: "/assets/meridian.jpeg",
     tech: ["Vue.js", "Laravel", "MySQL"],
   },
   {
