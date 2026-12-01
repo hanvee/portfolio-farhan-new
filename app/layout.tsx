@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { Funnel_Display, Onest } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const syne = Syne({
+const funnel = Funnel_Display({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-funnel",
   display: "swap",
+  weight: "400",
 });
 
-const dmSans = DM_Sans({
+const onest = Onest({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-onest",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
+  icons: { icon: "/favicon.svg" },
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${funnel.variable} ${onest.variable}`}>
       <body>{children}</body>
     </html>
   );

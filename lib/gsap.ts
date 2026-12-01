@@ -2,16 +2,15 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 
 let registered = false;
 
 export function getGsap() {
   if (typeof window !== "undefined" && !registered) {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
+    gsap.registerPlugin(ScrollTrigger);
     registered = true;
   }
-  return { gsap, ScrollTrigger, SplitText };
+  return { gsap, ScrollTrigger };
 }
 
 export function prefersReducedMotion() {

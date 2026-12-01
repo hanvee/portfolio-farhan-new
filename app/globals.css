@@ -1,18 +1,20 @@
 :root {
-  --bg: #0a0a0b;
-  --bg-elevated: #121214;
-  --bg-soft: #16161a;
-  --text: #f2f0eb;
-  --text-muted: #9a9790;
-  --accent: #c8a46a;
-  --accent-soft: rgba(200, 164, 106, 0.14);
-  --line: rgba(242, 240, 235, 0.1);
-  --line-strong: rgba(242, 240, 235, 0.22);
-  --font-display: var(--font-syne), system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
-  --container: min(1120px, calc(100% - 3rem));
+  --ink: #050b17;
+  --ink2: #081428;
+  --deep: #0b1d3a;
+  --ocean: #1a4c93;
+  --ocean-glow: #2462d2;
+  --amber: #f2a964;
+  --amber2: #ffd3a1;
+  --paper: #f5f1ea;
+  --text: #eef2f8;
+  --soft: rgba(232, 238, 248, 0.74);
+  --dim: rgba(232, 238, 248, 0.52);
+  --line: rgba(214, 226, 245, 0.12);
+  --font-display: var(--font-funnel), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
   --nav-h: 4.5rem;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -24,7 +26,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--text);
 }
 
 html.lenis,
@@ -34,25 +37,14 @@ html.lenis body {
 
 body {
   min-height: 100vh;
-  background: var(--bg);
+  background: radial-gradient(70% 40% at 50% 0%, #0c2244 0%, var(--ink) 70%) var(--ink);
   color: var(--text);
-  font-family: var(--font-body);
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px;
 }
 
 a {
@@ -79,80 +71,49 @@ ol {
   list-style: none;
 }
 
-.container {
-  width: var(--container);
-  margin-inline: auto;
-}
-
-.section {
-  position: relative;
-  padding: clamp(5rem, 12vw, 9rem) 0;
-}
-
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.section-label::before {
-  content: "";
-  width: 1.5rem;
-  height: 1px;
-  background: var(--accent);
-}
-
-.section-title {
-  max-width: 14ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.85rem 1.5rem;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
   border: 1px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition:
-    background 0.35s var(--ease-out),
-    color 0.35s var(--ease-out),
-    border-color 0.35s var(--ease-out),
-    transform 0.35s var(--ease-out);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-.btn-primary {
-  background: var(--accent);
-  color: #0a0a0b;
+.btn-light {
+  background: var(--paper);
+  color: #0a1428;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -10px rgba(242, 169, 100, 0.45);
 }
 
-.btn-primary:hover {
-  background: #d4b47d;
+.btn-light:hover {
+  background: #fff8f0;
 }
 
-.btn-ghost {
-  border-color: var(--line-strong);
+.btn-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
   color: var(--text);
+  backdrop-filter: blur(12px);
 }
 
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.btn-glass:hover {
+  border-color: rgba(242, 169, 100, 0.55);
+  box-shadow: 0 0 24px -8px rgba(242, 169, 100, 0.55);
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
