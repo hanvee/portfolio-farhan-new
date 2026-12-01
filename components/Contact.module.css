@@ -1,77 +1,196 @@
 .contact {
-  border-top: 1px solid var(--line);
+  position: relative;
+  margin: 150px 10px 0;
+  height: 880px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #071226;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/sky.jpg) 50% 70% / cover;
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(ellipse at bottom right, rgba(200, 164, 106, 0.07), transparent 50%),
-    var(--bg);
+    radial-gradient(60% 40% at 50% 100%, rgba(255, 170, 100, 0.3), transparent 70%),
+    linear-gradient(180deg, rgba(4, 9, 20, 0.7), rgba(4, 9, 20, 0.1) 50%, rgba(4, 9, 20, 0.35));
 }
 
-.subtitle {
-  max-width: 34rem;
-  margin-top: 1.25rem;
-  color: var(--text-muted);
-  font-size: 1.05rem;
+.sunglow {
+  position: absolute;
+  left: 50%;
+  top: 500px;
+  width: 1100px;
+  height: 340px;
+  margin-left: -550px;
+  background: radial-gradient(50% 50% at 50% 60%, rgba(255, 180, 110, 0.45), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
 }
 
-.ctaWrap {
-  margin-top: 3rem;
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 566px;
+  width: 228px;
+  height: 228px;
+  margin-left: -114px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1dc 0%, #ffd29a 45%, #f6b272 66%, rgba(242, 169, 100, 0) 71%);
+  filter: blur(3px);
+  clip-path: inset(0 0 50% 0);
+  opacity: 0.92;
+  pointer-events: none;
 }
 
-.mailto {
-  display: inline-block;
+.sunpath {
+  position: absolute;
+  left: 50%;
+  top: 684px;
+  width: 300px;
+  height: 170px;
+  margin-left: -150px;
+  background: repeating-linear-gradient(180deg, rgba(255, 206, 150, 0.7) 0 1.5px, transparent 1.5px 9px);
+  mask-image: radial-gradient(50% 100% at 50% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(50% 100% at 50% 0%, #000 30%, transparent 100%);
+  opacity: 0.7;
+  filter: blur(1.2px);
+  pointer-events: none;
+}
+
+.inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  text-align: center;
+  padding: 0 24px;
+  z-index: 2;
+}
+
+.inner h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 5vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  transition:
-    background-size 0.45s var(--ease-out),
-    color 0.3s var(--ease-out);
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  color: #f5f6f9;
 }
 
-.mailto:hover {
-  color: var(--accent);
-  background-size: 100% 2px;
+.inner p {
+  margin: 28px auto 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--soft);
 }
 
-.location {
-  margin-top: 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.socials {
+.ctas {
+  margin-top: 36px;
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 2.5rem;
+  gap: 10px;
 }
 
-.social {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 3rem;
-  padding: 0.7rem 1.1rem;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition:
-    border-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    background 0.3s var(--ease-out);
+.ctas :global(.btn) {
+  height: 52px;
+  padding: 0 24px;
+  font-size: 16px;
 }
 
-.social:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+.mail {
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.875rem);
+  letter-spacing: -0.03em;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.mail span {
+  color: var(--amber2);
+}
+
+.copied {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--amber2);
+}
+
+.links {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--soft);
+  z-index: 2;
+}
+
+.links a {
+  color: var(--text);
+}
+
+.right {
+  display: flex;
+  gap: 28px;
+}
+
+@media (max-width: 700px) {
+  .contact {
+    margin: 96px 8px 0;
+    height: 820px;
+    border-radius: 24px;
+  }
+
+  .inner {
+    top: 90px;
+  }
+
+  .inner h2 {
+    font-size: 58px;
+  }
+
+  .mail {
+    font-size: 22px;
+  }
+
+  .sun {
+    top: 600px;
+  }
+
+  .sunglow {
+    top: 540px;
+    width: 500px;
+    margin-left: -250px;
+  }
+
+  .sunpath {
+    top: 712px;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 14px;
+    bottom: 24px;
+    left: 22px;
+    right: 22px;
+  }
+
+  .ctas :global(.btn) {
+    height: 48px;
+  }
 }

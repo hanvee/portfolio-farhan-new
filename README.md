@@ -1,15 +1,15 @@
 # Farhan Ramadhan — Portfolio
 
-Dark cinematic personal portfolio built with Next.js and GSAP.
+Personal portfolio in the ocean-blue and amber "Jakarta dusk" system. Next.js, CSS Modules, GSAP and Lenis.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev
+npm run dev -- -p 3003
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3003](http://localhost:3003). Ports 3000–3002 may already be in use locally.
 
 ## Edit content
 
