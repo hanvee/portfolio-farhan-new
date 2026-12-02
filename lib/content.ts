@@ -1,6 +1,7 @@
 export const site = {
   name: "Farhan Ramadhan",
   shortName: "FR",
+  photo: "/assets/farhan-pass.jpg",
   role: "Full Stack Developer",
   location: "Jakarta, Indonesia",
   locationShort: "Jakarta, UTC+7",
@@ -166,7 +167,7 @@ export const projects: WorkProject[] = [
     scene: "noz",
     sceneImage: "/assets/nozora-scene.jpg",
     slabImages: ["/assets/nozora-crop.jpg"],
-    objectImage: "/assets/nozora-crop.jpg",
+    objectImage: "/assets/nozora-object.jpg",
   },
   {
     id: "sharp-mapping",
@@ -186,9 +187,9 @@ export const projects: WorkProject[] = [
       { label: "Visit sharpmapping.com", href: "https://sharpmapping.com/", primary: true, external: true },
     ],
     scene: "sharp",
-    sceneImage: "/assets/stage.jpg",
+    sceneImage: "/assets/sharp-mapping-scene.jpg",
     slabImages: ["/assets/sharp-mapping-card.jpg"],
-    objectImage: "/assets/sharp-mapping-card.jpg",
+    objectImage: "/assets/sharp-mapping-object.jpg",
   },
 ];
 
@@ -250,19 +251,6 @@ export const experience: ExperienceRole[] = [
     barEnd: 34,
   },
   {
-    id: "berani",
-    when: "2024",
-    dates: "April 2024 — July 2024",
-    title: "Software Engineer Intern",
-    company: "Berani Digital ID",
-    bullets: [
-      "Assisted in developing and maintaining web application features using modern frontend technologies, while collaborating with senior developers to learn and apply best practices in software development and code structure.",
-    ],
-    barLabel: "Intern",
-    barStart: 19,
-    barEnd: 23,
-  },
-  {
     id: "adici",
     when: "2022 to 2024",
     dates: "Sep 2022 to Aug 2024",
@@ -279,6 +267,19 @@ export const experience: ExperienceRole[] = [
     barLabel: "Freelance, PT Adici Jaya Bersama",
     barStart: 0,
     barEnd: 19,
+  },
+  {
+    id: "berani",
+    when: "2024",
+    dates: "April 2024 — July 2024",
+    title: "Software Engineer Intern",
+    company: "Berani Digital ID",
+    bullets: [
+      "Assisted in developing and maintaining web application features using modern frontend technologies, while collaborating with senior developers to learn and apply best practices in software development and code structure.",
+    ],
+    barLabel: "Intern",
+    barStart: 19,
+    barEnd: 23,
   },
 ];
 

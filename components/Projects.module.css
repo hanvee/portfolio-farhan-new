@@ -104,15 +104,16 @@
 }
 
 .sharp .bg {
-  background-image: url(/assets/stage.jpg);
-  background-position: 80% 60%;
+  background-image: url(/assets/sharp-mapping-scene.jpg);
+  background-position: 108% 52%;
+  background-size: 118% auto;
 }
 
 .sharp .bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(40% 40% at 72% 58%, rgba(180, 200, 230, 0.2), transparent 70%);
+  background: radial-gradient(40% 40% at 78% 58%, rgba(242, 169, 100, 0.2), transparent 70%);
 }
 
 .hz {

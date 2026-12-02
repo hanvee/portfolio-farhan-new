@@ -123,11 +123,16 @@ export function About() {
                 <span className={styles.mark}>{site.shortName}</span>
                 <span>{site.location}</span>
               </div>
-              <div className={styles.photo}>
-                <div>
-                  Photo slot
-                  <small>Farhan&apos;s own photo goes here</small>
-                </div>
+              <div className={site.photo ? styles.photo : styles.photoEmpty}>
+                {site.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={site.photo} alt={`${site.name}`} />
+                ) : (
+                  <div>
+                    Photo slot
+                    <small>Farhan&apos;s own photo goes here</small>
+                  </div>
+                )}
               </div>
               <div className={styles.nm}>{site.name}</div>
               <div className={styles.rl}>{site.role}</div>
