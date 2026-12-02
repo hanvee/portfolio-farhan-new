@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { site, skillLayers, stats } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { revealHead, useSectionMotion } from "@/lib/motion";
+import { Words } from "@/components/Words";
 import styles from "./About.module.css";
 
 export function About() {
@@ -11,70 +13,109 @@ export function About() {
   const [flipped, setFlipped] = useState(false);
   const [hot, setHot] = useState(0);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    const pass = passRef.current;
-    if (!root || !pass) return;
-    const { gsap } = getGsap();
-    const reduce = prefersReducedMotion();
+  // Reveals and scroll-linked motion. Nothing here touches the pass rotation, which is owned by the effects below.
+  useSectionMotion(rootRef, ({ gsap, root, mobile }) => {
+    revealHead({ gsap, mobile }, root.querySelector(`.${styles.head}`));
 
-    const ctx = gsap.context(() => {
-      if (reduce) return;
-      const layers = root.querySelectorAll(`.${styles.lay}`);
-      layers.forEach((layer, i) => {
-        gsap.fromTo(
-          layer,
-          { y: 0 },
-          {
-            y: 0,
-            duration: 0.9,
-            scrollTrigger: { trigger: `.${styles.scene}`, start: "top 75%", once: true },
-          },
-        );
-        // spread is handled by CSS top; just fade/rise the stack
-        void i;
+    const scene = root.querySelector(`.${styles.scene}`);
+    const wraps = root.querySelectorAll(`.${styles.layWrap}`);
+    const legend = root.querySelectorAll(`.${styles.lg}`);
+
+    gsap.fromTo(
+      `.${styles.passw}`,
+      { y: mobile ? 28 : 56, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        ease: "power3.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: scene, start: "top 80%", once: true },
+      },
+    );
+
+    if (mobile) {
+      // Lighter on phones: one play-once reveal, no scrub.
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: { trigger: root.querySelector(`.${styles.iso}`), start: "top 85%", once: true },
       });
-      gsap.fromTo(
-        `.${styles.passw}`,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: `.${styles.scene}`, start: "top 80%", once: true },
-        },
+      tl.fromTo(wraps, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, clearProps: "opacity,transform" }, 0);
+      tl.fromTo(legend, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.07, clearProps: "opacity,transform" }, 0.2);
+    } else {
+      // The skill layers fan out from a collapsed pile as the scene scrolls in, then the labels follow.
+      const fan = gsap.timeline({
+        defaults: { ease: "power2.out" },
+        scrollTrigger: { trigger: scene, start: "top 78%", end: "top 28%", scrub: true },
+      });
+      fan.fromTo(
+        wraps,
+        { y: (i: number) => (2 - i) * 84, opacity: 0 },
+        { y: 0, opacity: 1, stagger: { each: 0.1, from: "center" }, duration: 1 },
+        0,
       );
-    }, root);
-
-    const onMove = (e: PointerEvent) => {
-      if (reduce) return;
-      const r = pass.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / r.width - 0.5) * 20;
-      const dy = ((e.clientY - r.top) / r.height - 0.5) * -20;
-      gsap.to(pass, {
-        rotateY: (flipped ? 180 : 16) + dx,
-        rotateX: 4 + dy,
-        duration: 0.45,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    };
-    const onLeave = () => {
-      gsap.to(pass, {
-        rotateY: flipped ? 180 : 16,
-        rotateX: 4,
-        duration: 0.6,
-        ease: "power3.out",
-      });
-    };
-    if (!reduce) {
-      pass.addEventListener("pointermove", onMove);
-      pass.addEventListener("pointerleave", onLeave);
+      fan.fromTo(legend, { x: 28, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08, duration: 0.7 }, 0.7);
     }
 
+    // Stat cards rise in and count up once.
+    const stats = root.querySelectorAll<HTMLElement>(`.${styles.stat}`);
+    const numbers = Array.from(root.querySelectorAll<HTMLElement>(`.${styles.stat} b`));
+    const finals = numbers.map((el) => el.textContent ?? "");
+    const counts = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: { trigger: root.querySelector(`.${styles.stats}`), start: "top 90%", once: true },
+    });
+    counts.fromTo(stats, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.09, clearProps: "opacity,transform" }, 0);
+    numbers.forEach((el, i) => {
+      const match = finals[i].match(/^([\d,]+)(.*)$/);
+      if (!match) return;
+      const end = parseInt(match[1].replace(/,/g, ""), 10);
+      const comma = match[1].includes(",");
+      const counter = { v: 0 };
+      counts.to(
+        counter,
+        {
+          v: end,
+          duration: 1.5,
+          ease: "power2.out",
+          onUpdate: () => {
+            const n = Math.round(counter.v);
+            el.textContent = (comma ? n.toLocaleString("en-US") : String(n)) + match[2];
+          },
+          onComplete: () => {
+            el.textContent = finals[i];
+          },
+        },
+        0.1 + i * 0.09,
+      );
+    });
+
     return () => {
-      ctx.revert();
+      numbers.forEach((el, i) => (el.textContent = finals[i]));
+    };
+  });
+
+  // Pointer tilt on the pass (fine pointers only; the rect is cached per hover).
+  useEffect(() => {
+    const pass = passRef.current;
+    if (!pass) return;
+    if (prefersReducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const { gsap } = getGsap();
+    let rect = pass.getBoundingClientRect();
+    const onEnter = () => (rect = pass.getBoundingClientRect());
+    const onMove = (e: PointerEvent) => {
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * -20;
+      gsap.to(pass, { rotateY: (flipped ? 180 : 16) + dx, rotateX: 4 + dy, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+    };
+    const onLeave = () => {
+      gsap.to(pass, { rotateY: flipped ? 180 : 16, rotateX: 4, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    };
+    pass.addEventListener("pointerenter", onEnter);
+    pass.addEventListener("pointermove", onMove);
+    pass.addEventListener("pointerleave", onLeave);
+    return () => {
+      pass.removeEventListener("pointerenter", onEnter);
       pass.removeEventListener("pointermove", onMove);
       pass.removeEventListener("pointerleave", onLeave);
     };
@@ -96,7 +137,9 @@ export function About() {
       <div className={styles.head}>
         <div>
           <p className={styles.kicker}>About</p>
-          <h2>{site.aboutHeading}</h2>
+          <h2>
+            <Words text={site.aboutHeading} />
+          </h2>
         </div>
         <p>{site.aboutBody}</p>
       </div>
@@ -157,11 +200,12 @@ export function About() {
           <div className={styles.iso} aria-hidden="true">
             <div className={styles.layers}>
               {skillLayers.map((layer, i) => (
-                <div
-                  key={layer.name}
-                  className={`${styles.lay} ${hot === i ? styles.layHot : ""}`}
-                  style={{ top: `${i * 92 - 40}px`, transform: `rotateX(60deg) rotateZ(-40deg) translateZ(${-i * 4}px)` }}
-                />
+                <div key={layer.name} className={styles.layWrap} style={{ top: `${i * 92 - 40}px` }}>
+                  <div
+                    className={`${styles.lay} ${hot === i ? styles.layHot : ""}`}
+                    style={{ transform: `rotateX(60deg) rotateZ(-40deg) translateZ(${-i * 4}px)` }}
+                  />
+                </div>
               ))}
             </div>
           </div>

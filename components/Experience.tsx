@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { experience, site, timelineEnd, timelineYears } from "@/lib/content";
-import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { revealHead, useSectionMotion } from "@/lib/motion";
+import { Words } from "@/components/Words";
 import styles from "./Experience.module.css";
 
 function pct(n: number) {
@@ -13,48 +14,54 @@ export function Experience() {
   const rootRef = useRef<HTMLElement>(null);
   const [lit, setLit] = useState<string | null>(null);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const { gsap } = getGsap();
-    const reduce = prefersReducedMotion();
+  useSectionMotion(rootRef, ({ gsap, root, mobile }) => {
+    revealHead({ gsap, mobile }, root.querySelector(`.${styles.head}`));
 
-    const ctx = gsap.context(() => {
-      if (reduce) return;
-      gsap.fromTo(
-        `.${styles.seg}`,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: { trigger: `.${styles.span}`, start: "top 80%", once: true },
-        },
-      );
-      gsap.fromTo(
-        `.${styles.role}`,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: `.${styles.roles}`, start: "top 82%", once: true },
-        },
-      );
-    }, root);
+    // Timeline: rail draws in, role bars grow from the left, labels and years follow.
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: { trigger: root.querySelector(`.${styles.span}`), start: "top 88%", once: true },
+    });
+    tl.fromTo(`.${styles.bar}`, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1, clearProps: "transform" }, 0);
+    tl.fromTo(`.${styles.seg}`, { scaleX: 0 }, { scaleX: 1, duration: 1.1, stagger: 0.12, clearProps: "transform" }, 0.1);
+    tl.fromTo(`.${styles.seg} b`, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12, clearProps: "opacity" }, 0.6);
+    tl.fromTo(
+      `.${styles.tick}, .${styles.yr}`,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6, stagger: 0.04, clearProps: "opacity" },
+      0.4,
+    );
 
-    return () => ctx.revert();
-  }, []);
+    // Each role reveals on its own when it reaches the viewport, not all at once.
+    root.querySelectorAll<HTMLElement>(`.${styles.role}`).forEach((role) => {
+      const card = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: { trigger: role, start: "top 88%", once: true },
+      });
+      card.fromTo(role, { y: mobile ? 28 : 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, clearProps: "opacity,transform" }, 0);
+      card.fromTo(
+        role.querySelectorAll(":scope > div"),
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, stagger: 0.09, clearProps: "opacity,transform" },
+        0.12,
+      );
+      card.fromTo(
+        role.querySelectorAll("li"),
+        { x: -14, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.6, stagger: 0.08, clearProps: "opacity,transform" },
+        0.3,
+      );
+    });
+  });
 
   return (
     <section id="experience" ref={rootRef}>
       <div className={styles.head}>
         <div>
           <p className={styles.kicker}>{site.experienceIntro.label}</p>
-          <h2>{site.experienceIntro.heading}</h2>
+          <h2>
+            <Words text={site.experienceIntro.heading} />
+          </h2>
         </div>
         <p>{site.experienceIntro.body}</p>
       </div>

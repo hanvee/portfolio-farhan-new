@@ -129,3 +129,8 @@ ol {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Heading words split by <Words />; transform target only, no visual change at rest */
+[data-w] {
+  display: inline-block;
+}

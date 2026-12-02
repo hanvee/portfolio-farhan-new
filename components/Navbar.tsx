@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/content";
+import { useSectionMotion } from "@/lib/motion";
 import styles from "./Navbar.module.css";
 
 const SECTION_IDS = ["work", "experience", "about", "contact"];
@@ -9,6 +10,16 @@ const SECTION_IDS = ["work", "experience", "about", "contact"];
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const headerRef = useRef<HTMLElement>(null);
+
+  // The bar settles in just after the hero intro starts.
+  useSectionMotion(headerRef, ({ gsap, root }) => {
+    gsap.fromTo(
+      root.firstElementChild,
+      { y: -18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, delay: 0.5, ease: "power3.out", clearProps: "opacity,transform" },
+    );
+  });
 
   useEffect(() => {
     const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -37,7 +48,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} ref={headerRef}>
       <nav className={styles.nav} aria-label="Primary">
         <a href="#home" className={styles.mark} onClick={() => setOpen(false)}>
           {site.shortName}

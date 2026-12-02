@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { site } from "@/lib/content";
-import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { useSectionMotion, wordsOf } from "@/lib/motion";
+import { Words } from "@/components/Words";
 import styles from "./Contact.module.css";
 
 const [local, domain] = site.email.split("@");
@@ -12,32 +13,36 @@ export function Contact() {
   const sunRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    const sun = sunRef.current;
-    if (!root || !sun) return;
-    const { gsap } = getGsap();
-    if (prefersReducedMotion()) return;
+  useSectionMotion(rootRef, ({ gsap, root, mobile }) => {
+    // The sun rises as the section arrives (scrubbed, transform + opacity only).
+    gsap.fromTo(
+      sunRef.current,
+      { y: mobile ? 50 : 80, opacity: 0.2 },
+      {
+        y: 0,
+        opacity: 0.92,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top 80%", end: "top 20%", scrub: true },
+      },
+    );
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        sun,
-        { y: 80, opacity: 0.2 },
-        {
-          y: 0,
-          opacity: 0.92,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top 80%",
-            end: "top 20%",
-            scrub: true,
-          },
-        },
-      );
-    }, root);
-    return () => ctx.revert();
-  }, []);
+    // Closing statement: headline words, line, buttons, address, footer links.
+    const inner = root.querySelector(`.${styles.inner}`);
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: { trigger: inner, start: "top 78%", once: true },
+    });
+    tl.fromTo(
+      wordsOf(root),
+      { yPercent: 70, rotate: 4, opacity: 0, transformOrigin: "0% 100%" },
+      { yPercent: 0, rotate: 0, opacity: 1, duration: 0.9, stagger: mobile ? 0.04 : 0.07, clearProps: "opacity,transform" },
+      0,
+    );
+    tl.fromTo(`.${styles.inner} > p`, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, clearProps: "opacity,transform" }, 0.35);
+    tl.fromTo(`.${styles.ctas} > a`, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.09, clearProps: "opacity,transform" }, 0.5);
+    tl.fromTo(`.${styles.mail}`, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, clearProps: "opacity,transform" }, 0.75);
+    tl.fromTo(`.${styles.links}`, { opacity: 0 }, { opacity: 1, duration: 0.8, clearProps: "opacity" }, 0.95);
+  });
 
   async function copyEmail() {
     try {
@@ -60,9 +65,9 @@ export function Contact() {
       <div className={styles.sunpath} aria-hidden="true" />
       <div className={styles.inner}>
         <h2>
-          Tell me what your
+          <Words text="Tell me what your" />
           <br />
-          business runs on.
+          <Words text="business runs on." />
         </h2>
         <p>{site.contactLine}</p>
         <div className={styles.ctas}>
