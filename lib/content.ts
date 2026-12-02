@@ -1,7 +1,7 @@
 export const site = {
   name: "Farhan Ramadhan",
   shortName: "FR",
-  photo: "/assets/farhan-pass.jpg",
+  photo: "/assets/farhan-portrait.jpg",
   role: "Full Stack Developer",
   location: "Jakarta, Indonesia",
   locationShort: "Jakarta, UTC+7",
