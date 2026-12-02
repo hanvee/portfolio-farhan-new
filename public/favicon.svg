@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%">
+      <stop offset="0%" stop-color="#FFD9AE"/>
+      <stop offset="38%" stop-color="#F2A964"/>
+      <stop offset="100%" stop-color="#B4562A"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#1A0E06">FR</text>
+</svg>

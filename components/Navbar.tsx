@@ -1,26 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/content";
-import { Magnetic } from "./Magnetic";
 import styles from "./Navbar.module.css";
 
+const SECTION_IDS = ["work", "experience", "about", "contact"];
+
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastY = useRef(0);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > lastY.current && y > 120 && !open);
-      lastY.current = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+    const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
+    if (!els.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActive(visible.target.id);
+      },
+      { rootMargin: "-30% 0px -50% 0px", threshold: [0, 0.25, 0.5] },
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -30,76 +37,48 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${hidden ? styles.hidden : ""}`}
-    >
-      <div className={`container ${styles.inner}`}>
-        <Magnetic strength={0.25}>
-          <a href="#home" className={styles.logo} onClick={() => setOpen(false)}>
-            {site.shortName}
-          </a>
-        </Magnetic>
-
-        <nav className={styles.desktopNav} aria-label="Primary">
-          {site.nav.map((item) => (
-            <a key={item.href} href={item.href} className={styles.link}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {site.resumeUrl ? (
-          <Magnetic strength={0.2}>
-            <a
-              href={site.resumeUrl}
-              className={`btn btn-ghost ${styles.resume}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Resume
-            </a>
-          </Magnetic>
-        ) : (
-          <span className={styles.resumeSpacer} aria-hidden="true" />
-        )}
-
+    <header className={styles.header}>
+      <nav className={styles.nav} aria-label="Primary">
+        <a href="#home" className={styles.mark} onClick={() => setOpen(false)}>
+          {site.shortName}
+        </a>
+        <div className={styles.desktop}>
+          {site.nav.map((item) => {
+            const on = active === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`${styles.link} ${on ? styles.linkOn : ""}`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+        <a href={site.cta.href} className={styles.cta} onClick={() => setOpen(false)}>
+          {site.cta.label}
+        </a>
         <button
-          className={`${styles.burger} ${open ? styles.burgerOpen : ""}`}
+          className={styles.menuBtn}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <span />
-          <span />
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M3 6.5h12M3 11.5h12" />}
+          </svg>
         </button>
-      </div>
-
-      <div className={`${styles.mobile} ${open ? styles.mobileOpen : ""}`}>
-        <nav className={styles.mobileNav} aria-label="Mobile">
-          {site.nav.map((item, i) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={styles.mobileLink}
-              style={{ transitionDelay: open ? `${0.08 + i * 0.05}s` : "0s" }}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-          {site.resumeUrl ? (
-            <a
-              href={site.resumeUrl}
-              className={`btn btn-primary ${styles.mobileResume}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-            >
-              Resume
-            </a>
-          ) : null}
-        </nav>
-      </div>
+        {open ? (
+          <div className={styles.mobilePanel}>
+            {site.nav.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
+      </nav>
     </header>
   );
 }
