@@ -216,17 +216,25 @@
 }
 
 .stk {
+  /* Visual left edge of the 3D layers sits at the section/viewport center.
+     The isometric rotateX/rotateZ lets each 260px tile overhang ~52px to the left,
+     so .iso is inset by that amount. Scale the whole group (origin left) when the
+     right half is narrower than the intrinsic 680px stack+labels. */
+  --stk-w: 680px;
+  --stk-overhang: 52px;
   position: absolute;
-  left: 640px;
+  left: 50%;
   top: 70px;
-  width: 680px;
+  width: var(--stk-w);
   height: 720px;
   z-index: 3;
+  transform-origin: 0 0;
+  scale: min(1, calc((100vw - 88px - 24px) / 2 / var(--stk-w)));
 }
 
 .iso {
   position: absolute;
-  left: 10px;
+  left: var(--stk-overhang);
   top: 120px;
   width: 300px;
   height: 520px;
@@ -260,15 +268,17 @@
 
 .legend {
   position: absolute;
-  left: 330px;
+  left: calc(var(--stk-overhang) + 300px + 16px);
   top: 120px;
-  width: 350px;
+  right: 0;
+  width: auto;
 }
 
 .lg {
   position: absolute;
   left: 0;
-  width: 350px;
+  right: 0;
+  width: auto;
   padding-left: 28px;
   cursor: pointer;
 }
@@ -332,6 +342,17 @@
   color: var(--soft);
 }
 
+@media (max-width: 1280px) {
+  /* Sit the pass and stack just below the floating nav */
+  .passw {
+    top: 80px;
+  }
+
+  .stk {
+    top: 98px;
+  }
+}
+
 @media (max-width: 1100px) {
   .head {
     padding: 96px 40px 40px;
@@ -342,6 +363,23 @@
     margin-top: 16px;
   }
 
+  .stats {
+    margin: 12px 24px 0;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Keep the pass in the left half as the scene narrows */
+  .passw {
+    left: 36px;
+    top: 88px;
+  }
+
+  .stk {
+    top: 106px;
+  }
+}
+
+@media (max-width: 900px) {
   .scene {
     margin: 0 24px;
     height: auto;
@@ -356,6 +394,7 @@
     width: auto;
     height: auto;
     margin: 0 auto;
+    scale: 1;
   }
 
   .pass {
@@ -389,6 +428,7 @@
     position: relative;
     left: 0;
     top: 0;
+    right: auto;
     width: auto;
     margin: 20px 24px 0;
   }
@@ -396,17 +436,13 @@
   .lg {
     position: relative;
     width: auto;
+    right: auto;
     padding: 16px 0;
     border-top: 1px solid var(--line);
   }
 
   .lg::before {
     display: none;
-  }
-
-  .stats {
-    margin: 12px 24px 0;
-    grid-template-columns: 1fr 1fr;
   }
 }
 
