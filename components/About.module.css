@@ -239,9 +239,18 @@
   transform-style: preserve-3d;
 }
 
+.layWrap {
+  position: absolute;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  transform-style: preserve-3d;
+}
+
 .lay {
   position: absolute;
   left: 0;
+  top: 0;
   width: 260px;
   height: 260px;
   border-radius: 22px;

@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { projects, site } from "@/lib/content";
-import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { revealHead, useSectionMotion } from "@/lib/motion";
+import { Words } from "@/components/Words";
 import styles from "./Projects.module.css";
 
 const SCENE_CLASS: Record<(typeof projects)[number]["scene"], string> = {
@@ -28,79 +29,84 @@ export function Projects() {
   const pinRefs = useRef<HTMLDivElement[]>([]);
   const [stepByScene, setStepByScene] = useState<number[]>(() => projects.map(() => 0));
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const { gsap, ScrollTrigger } = getGsap();
-    const reduce = prefersReducedMotion();
+  useSectionMotion(rootRef, ({ gsap, ScrollTrigger, root, mobile }) => {
+    revealHead({ gsap, mobile }, root.querySelector(`.${styles.intro}`));
 
-    if (reduce) {
-      sceneRefs.current.forEach((scene) => {
-        gsap.set(scene, { scale: 1, filter: "brightness(1)" });
+    sceneRefs.current.forEach((scene, i) => {
+      const pin = pinRefs.current[i];
+      if (!pin) return;
+      const sel = (cls: string) => scene.querySelectorAll(`.${cls}`);
+
+      // Content lands as the scene arrives: slabs slide in, copy and steps stagger up.
+      const enter = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: { trigger: pin, start: mobile ? "top 85%" : "top 70%", once: true },
       });
-      return;
-    }
+      enter.fromTo(sel(styles.slabs), { x: mobile ? 0 : 90, opacity: 0 }, { x: 0, opacity: 1, duration: 1, clearProps: "opacity" }, 0);
+      enter.fromTo(
+        scene.querySelectorAll(`.${styles.txt} > *`),
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.07, clearProps: "opacity,transform" },
+        0.1,
+      );
+      enter.fromTo(
+        scene.querySelectorAll(`.${styles.steps} > span`),
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, clearProps: "opacity,transform" },
+        0.45,
+      );
+      enter.fromTo(
+        scene.querySelectorAll(`.${styles.credit}, .${styles.note}`),
+        { opacity: 0 },
+        { opacity: 1, duration: 0.8, clearProps: "opacity" },
+        0.6,
+      );
 
-    const ctx = gsap.context(() => {
-      sceneRefs.current.forEach((scene, i) => {
-        const slabWrap = scene.querySelector(`.${styles.slabWrap}`);
-        gsap.fromTo(
-          slabWrap,
-          { y: 40, rotateY: i === 1 ? -24 : 34 },
-          {
-            y: 0,
-            rotateY: i === 1 ? -14 : 22,
-            ease: "none",
-            scrollTrigger: {
-              trigger: scene,
-              start: "top 80%",
-              end: "top 35%",
-              scrub: true,
-            },
-          },
-        );
-
-        const pin = pinRefs.current[i];
-        if (pin) {
-          ScrollTrigger.create({
-            trigger: pin,
-            start: "top top",
-            end: "bottom top",
-            onUpdate: (self) => {
-              const step = Math.min(2, Math.floor(self.progress * 3));
-              setStepByScene((prev) => {
-                if (prev[i] === step) return prev;
-                const next = [...prev];
-                next[i] = step;
-                return next;
-              });
-            },
+      ScrollTrigger.create({
+        trigger: pin,
+        start: "top top",
+        end: "bottom top",
+        onUpdate: (self) => {
+          const step = Math.min(2, Math.floor(self.progress * 3));
+          setStepByScene((prev) => {
+            if (prev[i] === step) return prev;
+            const next = [...prev];
+            next[i] = step;
+            return next;
           });
-        }
-
-        const prev = sceneRefs.current[i - 1];
-        if (prev && pin) {
-          gsap.fromTo(
-            prev,
-            { scale: 1, filter: "brightness(1)" },
-            {
-              scale: 0.955,
-              filter: "brightness(0.5)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: pin,
-                start: "top 80%",
-                end: "top 84px",
-                scrub: true,
-              },
-            },
-          );
-        }
+        },
       });
-    }, root);
 
-    return () => ctx.revert();
-  }, []);
+      // Mobile scenes are not stacked or pinned, so the scroll-linked depth below stays desktop only.
+      if (mobile) return;
+
+      const slabWrap = scene.querySelector(`.${styles.slabWrap}`);
+      gsap.fromTo(
+        slabWrap,
+        { y: 40, rotateY: i === 1 ? -24 : 34 },
+        {
+          y: 0,
+          rotateY: i === 1 ? -14 : 22,
+          ease: "none",
+          scrollTrigger: { trigger: scene, start: "top 80%", end: "top 35%", scrub: true },
+        },
+      );
+      // Slabs drift up slowly while the scene is pinned, for a little depth against the backdrop.
+      gsap.fromTo(
+        sel(styles.slabs),
+        { y: 0 },
+        { y: -36, ease: "none", immediateRender: false, scrollTrigger: { trigger: pin, start: "top top", end: "bottom top", scrub: true } },
+      );
+
+      // The scene underneath recedes and dims (overlay opacity, not a filter) as the next one covers it.
+      const prev = sceneRefs.current[i - 1];
+      if (prev) {
+        const range = { trigger: pin, start: "top 80%", end: "top 84px", scrub: true };
+        gsap.fromTo(prev, { scale: 1 }, { scale: 0.955, ease: "none", scrollTrigger: range });
+        gsap.fromTo(prev.querySelector(`.${styles.dim}`), { opacity: 0 }, { opacity: 0.5, ease: "none", scrollTrigger: range });
+      }
+    });
+  });
 
   return (
     <section className={styles.work} id="work" ref={rootRef}>
@@ -108,9 +114,9 @@ export function Projects() {
         <div>
           <p className={styles.kicker}>{site.workIntro.label}</p>
           <h2>
-            {site.workIntro.heading}
+            <Words text={site.workIntro.heading} />
             <br />
-            {site.workIntro.headingLine}
+            <Words text={site.workIntro.headingLine} />
           </h2>
         </div>
         <p>{site.workIntro.body}</p>
@@ -215,6 +221,7 @@ export function Projects() {
                 ))}
               </div>
               {project.note ? <p className={styles.note}>{project.note}</p> : null}
+              <div className={styles.dim} aria-hidden="true" />
             </article>
           </div>
         ))}
