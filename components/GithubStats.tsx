@@ -42,7 +42,6 @@ const cards = [
   { value: fmt(stats.allTime.repositoriesContributedTo), label: "repos contributed to", note: "organizations included" },
   { value: fmt(stats.allTime.organizations), label: "GitHub organizations", note: "member of" },
   { value: fmt(stats.contributions.activeDays), label: "active days", note: "in the last 12 months" },
-  { value: fmt(stats.contributions.longestStreak), label: "day longest streak", note: "in the last 12 months" },
 ];
 
 export function GithubStats() {
