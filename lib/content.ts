@@ -46,10 +46,10 @@ export const site = {
   contactHeading: "Tell me what your business runs on.",
   contactLine: "Email is the fastest way to reach me.",
   marquee: [
-    "I build ERP for 30+ entities",
+    "I build ERP systems",
     "I build AI sales reports",
     "I build video pipelines",
-    "I build e-learning for 10+ schools",
+    "I build e-learning platforms",
   ],
 };
 
@@ -220,12 +220,10 @@ export const experience: ExperienceRole[] = [
     company: "PT Kecerdasan Data Indonesia",
     current: true,
     bullets: [
-      "Translated purchasing, billing, payment and inventory workflows across 30+ business entities into a unified ERP system.",
+      "Translated purchasing, billing, payment and inventory workflows into a unified, multi-entity ERP system, designing the application, database and integration layers.",
       "Built an online sales system connecting the ERP with B2C channels, synchronizing product, pricing and inventory data.",
       "Developed an AI-powered business analytics feature to automate sales reporting and generate business performance insights.",
     ],
-    stat: "30+",
-    statLabel: "business entities in one ERP",
     stack: "Laravel, Vue.js 3, TypeScript, Tailwind CSS, MySQL, Redis",
     barLabel: "PT Kecerdasan Data Indonesia",
     barStart: 34,
@@ -239,12 +237,12 @@ export const experience: ExperienceRole[] = [
     title: "Software Engineer",
     company: "PT Origin Wiracipta Lestari",
     bullets: [
-      "Developed and maintained an ERP platform serving 1,000+ users across purchasing, inventory, billing and financial operations.",
+      "Developed and maintained an ERP platform covering purchasing, inventory, billing and financial operations.",
       "Integrated ERP workflows with IoT devices and mobile applications, syncing warehouse, field and back-office data.",
       "Improved data retrieval performance by ~30% through SQL optimization, legacy code refactoring and more efficient transaction handling.",
     ],
-    stat: "1,000+",
-    statLabel: "ERP users",
+    stat: "~30%",
+    statLabel: "faster data retrieval after my SQL optimization and refactoring",
     stack: "Vanilla JS, PHP, Symfony, MySQL",
     barLabel: "PT Origin Wiracipta Lestari",
     barStart: 23,
@@ -258,11 +256,9 @@ export const experience: ExperienceRole[] = [
     title: "Full Stack Developer (Freelance)",
     company: "PT Adici Jaya Bersama",
     bullets: [
-      "Built and deployed an e-learning platform adopted by 10+ schools in Indonesia.",
+      "Built and deployed an e-learning platform for schools in Indonesia.",
       "Developed a Computer Assisted Test (CAT) system with timed exams, automatic scoring and question management.",
     ],
-    stat: "10+",
-    statLabel: "schools on the e-learning platform",
     stack: "Laravel, React.js, Tailwind CSS, MySQL",
     barLabel: "Freelance, PT Adici Jaya Bersama",
     barStart: 0,
@@ -315,11 +311,4 @@ export const skillLayers = [
     name: "Tools & Cloud",
     items: "Git, SVN, AWS, Docker, CI/CD",
   },
-];
-
-export const stats = [
-  { value: "4+", label: "years of experience" },
-  { value: "30+", label: "business entities in one ERP" },
-  { value: "1,000+", label: "ERP users" },
-  { value: "10+", label: "schools on the e-learning platform" },
 ];
