@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site, skillLayers, stats } from "@/lib/content";
+import { site, skillLayers } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 import { revealHead, useSectionMotion } from "@/lib/motion";
 import { Words } from "@/components/Words";
+import { GithubStats } from "@/components/GithubStats";
 import styles from "./About.module.css";
 
 export function About() {
@@ -56,43 +57,6 @@ export function About() {
       );
       fan.fromTo(legend, { x: 28, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08, duration: 0.7 }, 0.7);
     }
-
-    // Stat cards rise in and count up once.
-    const stats = root.querySelectorAll<HTMLElement>(`.${styles.stat}`);
-    const numbers = Array.from(root.querySelectorAll<HTMLElement>(`.${styles.stat} b`));
-    const finals = numbers.map((el) => el.textContent ?? "");
-    const counts = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: { trigger: root.querySelector(`.${styles.stats}`), start: "top 90%", once: true },
-    });
-    counts.fromTo(stats, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.09, clearProps: "opacity,transform" }, 0);
-    numbers.forEach((el, i) => {
-      const match = finals[i].match(/^([\d,]+)(.*)$/);
-      if (!match) return;
-      const end = parseInt(match[1].replace(/,/g, ""), 10);
-      const comma = match[1].includes(",");
-      const counter = { v: 0 };
-      counts.to(
-        counter,
-        {
-          v: end,
-          duration: 1.5,
-          ease: "power2.out",
-          onUpdate: () => {
-            const n = Math.round(counter.v);
-            el.textContent = (comma ? n.toLocaleString("en-US") : String(n)) + match[2];
-          },
-          onComplete: () => {
-            el.textContent = finals[i];
-          },
-        },
-        0.1 + i * 0.09,
-      );
-    });
-
-    return () => {
-      numbers.forEach((el, i) => (el.textContent = finals[i]));
-    };
   });
 
   // Pointer tilt on the pass (fine pointers only; the rect is cached per hover).
@@ -225,14 +189,7 @@ export function About() {
         </div>
       </div>
 
-      <div className={styles.stats}>
-        {stats.map((stat) => (
-          <div className={styles.stat} key={stat.label}>
-            <b>{stat.value}</b>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </div>
+      <GithubStats />
     </section>
   );
 }
